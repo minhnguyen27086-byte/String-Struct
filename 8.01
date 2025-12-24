@@ -1,0 +1,23 @@
+
+#include <iostream>
+#include <string.h>
+using namespace std;
+#define MAX 300
+int main() {
+    char s[MAX];
+
+    // Nhập cả dòng, kể cả khoảng trắng và dấu chấm
+    cin.getline(s, MAX);
+
+    // Kiểm tra từng ký tự cho đến khi gặp '\0'
+    for (int i = 0; s[i] != '\0'; i++) {
+        if (s[i] >= '0' && s[i] <= '9') {
+            cout << "CHUOI KHONG HOP LE.";
+            return 0; // kết thúc ngay nếu phát hiện số
+        }
+    }
+
+    // Nếu không có số thì in lại nguyên chuỗi
+    cout << s;
+    return 0;
+}
